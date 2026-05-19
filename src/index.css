@@ -1,0 +1,260 @@
+:root {
+  /* Premium SaaS design tokens */
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+
+  --accent-500: #8b5cf6;
+  --accent-400: #a78bfa;
+
+  --success-500: #22c55e;
+  --danger-500: #ef4444;
+  --warning-500: #f59e0b;
+
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 12px;
+
+  --shadow-md: 0 18px 50px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+
+  /* Surfaces/text */
+  --surface-0: #ffffff;
+  --surface-1: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.52);
+  --surface-3: rgba(255, 255, 255, 0.32);
+
+  --text: #0f172a;
+  --text-2: rgba(15, 23, 42, 0.72);
+  --border: rgba(15, 23, 42, 0.10);
+
+  --toast-border: rgba(99, 102, 241, 0.35);
+
+  --bg: #f7f8ff;
+
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* index.css is not used by the application entrypoint. */
+/* Existing Tailwind directives were removed because this project uses src/style.css for the active theme. */
+
+/* Premium fallback styles (so UI stays polished even if Tailwind isn't active) */
+.todo-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+}
+
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.todo-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.todo-card {
+  background: var(--surface-0);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.todo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.todo-pill {
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.todo-actions button {
+  border-radius: 12px;
+  padding: 8px;
+}
+
+
+/* Dark mode overrides (driven by .dark on <html>) */
+:root.dark {
+  color-scheme: dark;
+  --text: rgba(255, 255, 255, 0.92);
+  --text-2: rgba(255, 255, 255, 0.70);
+  --border: rgba(255, 255, 255, 0.10);
+
+  --surface-0: #0b1220;
+  --surface-1: rgba(15, 23, 42, 0.70);
+  --surface-2: rgba(15, 23, 42, 0.52);
+  --surface-3: rgba(15, 23, 42, 0.35);
+
+  --bg: #070a12;
+}
+
+/* Global surface helpers */
+.glass {
+  background: color-mix(in srgb, var(--surface-1) 75%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+
+/* Semantic HTML elements with accessibility */
+a {
+  font-weight: 500;
+  color: var(--primary-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-700);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+
+/* App polish */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff 40%, #f5f3ff);
+}
+
+/* Smooth, consistent scroll + nicer default rendering */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Better typography hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 4vw, 2rem);
+}
+
+h3 {
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* Form elements with better focus states */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea,
+select {
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+}
+
+/* Button reset and base styles */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary-600);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Utility class for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Ensure proper mobile viewport */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
